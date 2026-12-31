@@ -1,0 +1,1370 @@
+{%- style -%}
+  /* ===== COLLECTION SECTION STYLES ===== */
+  .collection-section {
+    padding: 40px 35px 0px;
+    max-width: 1920px;
+    margin: 0 auto;
+    background: {{ section.settings.background_color }};
+  }
+
+  .collection-inner {
+    text-align: center;
+    position: relative;
+  }
+
+  .collection-heading h3 {
+    font-family: 'Adelia', sans-serif;
+    font-size: {{ section.settings.heading_size }}px;
+    font-weight: {{ section.settings.heading_weight }};
+    color: {{ section.settings.heading_color }};
+    margin: 0 0 15px 0;
+    letter-spacing: {{ section.settings.heading_spacing }}px;
+  }
+
+  .collection-subtitle {
+    font-family: var(--font-body-family);
+    font-size: {{ section.settings.subtitle_size }}px;
+    color: {{ section.settings.subtitle_color }};
+    max-width: 960px;
+    margin: 0 auto {{ section.settings.subtitle_bottom_margin }}px auto;
+    line-height: {{ section.settings.subtitle_line_height }};
+  }
+
+  /* Collection Grid wrapper (holds grid/slider + arrows) */
+  .collection-grid-wrap {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Collection Grid */
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.grid_columns_desktop }}, 1fr);
+    gap: {{ section.settings.grid_gap }}px;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+  }
+
+  .collection-card {
+    overflow: hidden;
+    transition: box-shadow {{ section.settings.hover_duration }}s ease;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+  }
+
+  .collection-card:hover {
+    z-index: 10;
+  }
+
+  .collection-image {
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 100%;
+  }
+
+  .collection-title h3:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: #2C2C54;
+    height: 1px;
+    width: 0;
+    transition: width 0.3s ease-in-out;
+  }
+
+  .collection-title h3:hover:after {
+    width: 100%;
+  }
+
+  .collection-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: {{ section.settings.image_object_fit }};
+    display: block;
+    transition: transform {{ section.settings.hover_duration }}s ease;
+    will-change: transform;
+  }
+
+  .collection-title {
+    padding-top: 31px;
+  }
+
+  .collection-card:hover .collection-image img {
+    transform: scale(1.07);
+  }
+
+  .collection-image .placeholder-icon {
+    color: {{ section.settings.placeholder_icon_color }};
+    opacity: 0.3;
+  }
+
+  .collection-title {
+    padding: 34px 16px 0;
+    text-align: left;
+  }
+
+  .collection-title h3 {
+    margin-top: {{ section.settings.title_margin_top }}px;
+    font-family: "Poppins", sans-serif;
+    font-size: {{ section.settings.title_size }}px;
+    font-weight: {{ section.settings.title_weight }};
+    color: {{ section.settings.title_color }};
+    letter-spacing: {{ section.settings.title_spacing }}px;
+    text-align: start;
+    display: inline-block;
+    position: relative;
+    margin: 0;
+    text-transform: {{ section.settings.title_transform }};
+    white-space: nowrap;
+  }
+
+  /* ===== SLIDER ARROWS (tablet/mobile only) ===== */
+  .collection-slider-arrow {
+    display: none;
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    padding: 0;
+    transition: background 0.3s ease;
+  }
+
+  .collection-slider-arrow svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+
+  .collection-slider-arrow svg path {
+    stroke: #1a1a1a;
+    transition: stroke 0.3s ease;
+  }
+
+  .collection-slider-arrow.collection-slider-prev { left: 6px; }
+  .collection-slider-arrow.collection-slider-next { right: 6px; }
+  .collection-slider-arrow.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .collection-slider-arrow[disabled] {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  @media (max-width: 1024px) {
+    .collection-slider-arrow {
+      background: #2c2c54;
+      box-shadow: 0 2px 10px rgba(44, 44, 84, 0.3);
+    }
+    .collection-slider-arrow svg path {
+      stroke: #ffffff;
+    }
+  }
+
+  @media (max-width: 810px) {
+    .collection-slider-arrow {
+      display: flex;
+      width: 36px;
+      height: 36px;
+    }
+    .collection-slider-arrow.collection-slider-next{
+  
+    right: 39px;
+}
+    
+
+    .collection-slider-arrow svg {
+      width: 16px;
+      height: 16px;
+    }
+    .collection-title h3 {
+      white-space: normal;
+      text-align: start;
+      display: block;
+      padding-left: 30px;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .collection-slider-arrow {
+      width: 30px;
+      height: 30px;
+      background: #2c2c54;
+    }
+    .collection-slider-arrow{display:none !important;}
+
+    .collection-slider-arrow.collection-slider-next { right: -10px; }
+    .collection-slider-arrow.collection-slider-prev { left: -10px; }
+  }
+
+  .collection-slider-dot.is-active {
+    background: rgba(0, 0, 0, 0.75);
+    width: 16px;
+    border-radius: 3px;
+  }
+
+  /* ===== PROMO SECTION STYLES ===== */
+  .gift-promo-section {
+    background-color: {{ section.settings.promo_bg_color }};
+    position: relative;
+    border-radius: {{ section.settings.promo_border_radius }}px;
+    {% if section.settings.promo_border %}
+      border: {{ section.settings.promo_border_width }}px solid {{ section.settings.promo_border_color }};
+    {% endif %}
+    margin-top: -60px;
+  }
+
+  @media (min-width: 1440px) {
+    .gift-promo-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      position: relative;
+    }
+    .gift-promo-image-col {
+      flex: 0 0 24%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .gift-promo-image-stack {
+      position: relative;
+      width: 100%;
+      height: 245px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow: visible;
+    }
+    .gift-promo-img {
+      position: absolute;
+      top: -11px;
+      left: -2px;
+      transform: translateX(-8%);
+      width: 100%;
+      height: 100%;
+      object-position: top center;
+      transition: none;
+      opacity: 0;
+    }
+    .gift-promo-caption {
+      text-align: center;
+      margin-top: 0px;
+      font-family: "Mulish", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #2c2c2c;
+      text-transform: uppercase;
+      margin-right: 59px;
+    }
+  }
+
+  @media (max-width: 1590px) {
+    .gift-promo-img {
+      position: absolute;
+      top: -13px;
+      left: -2px;
+      transform: translateX(23%);
+      width: 100%;
+      height: 100%;
+      object-position: top center;
+      transition: none;
+      opacity: 0;
+    }
+    .gift-promo-caption {
+      text-align: center;
+      margin-top: 0px;
+      font-family: "Mulish", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #2c2c2c;
+      text-transform: uppercase;
+      margin-right: -107px;
+    }
+  }
+
+  @media (max-width: 1440px) {
+    .gift-promo-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      position: relative;
+    }
+    .gift-promo-caption {
+      text-align: center;
+      margin-top: 0px;
+      font-family: "Mulish", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #2c2c2c;
+      text-transform: uppercase;
+      margin-right: -155px;
+    }
+    .gift-promo-image-col {
+      flex: 0 0 24%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .gift-promo-image-stack {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow: visible;
+    }
+    .gift-promo-img {
+      position: absolute;
+      top: -11px;
+      left: -2px;
+      transform: translateX(31%);
+      width: 100%;
+      height: 100%;
+      object-position: top center;
+      transition: none;
+      opacity: 0;
+    }
+  }
+
+  .gift-promo-image-stack[data-active="0"] .gift-promo-img--primary   { opacity: 1; }
+  .gift-promo-image-stack[data-active="0"] .gift-promo-img--secondary { opacity: 0; }
+  .gift-promo-image-stack[data-active="0"] .gift-promo-img--tertiary  { opacity: 0; }
+
+  .gift-promo-image-stack[data-active="1"] .gift-promo-img--primary   { opacity: 0; }
+  .gift-promo-image-stack[data-active="1"] .gift-promo-img--secondary { opacity: 1; }
+  .gift-promo-image-stack[data-active="1"] .gift-promo-img--tertiary  { opacity: 0; }
+
+  .gift-promo-image-stack[data-active="2"] .gift-promo-img--primary   { opacity: 0; }
+  .gift-promo-image-stack[data-active="2"] .gift-promo-img--secondary { opacity: 0; }
+  .gift-promo-image-stack[data-active="2"] .gift-promo-img--tertiary  { opacity: 1; }
+
+  .gift-promo-content-col {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    margin-left: 75px;
+    z-index: 2;
+    margin-top: 80px;
+  }
+
+  .gift-promo-section .gift-promo-headline {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: {{ section.settings.promo_title_size }}px;
+    font-weight: 500;
+    color: {{ section.settings.promo_title_color }};
+    margin: 0 0 20px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: {{ section.settings.promo_title_spacing }}px;
+  }
+
+  .gift-promo-tiers {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .gift-promo-tier {
+    font-family: "Mulish", sans-serif;
+    font-size: {{ section.settings.promo_subtitle_size }}px;
+    font-weight: 400;
+    color: {{ section.settings.promo_subtitle_color }};
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .gift-promo-tier span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding-left: 2px;
+  }
+  .gift-promo-tier strong p{ margin:0 !important; }
+  .gift-promo-tier  p{ margin:0 !important; }
+  .gift-promo-tier strong {
+    color: {{ section.settings.promo_amount_color }};
+    font-weight: 600;
+  }
+
+  .gift-promo-divider {
+    width: 1px;
+    background: {{ section.settings.promo_divider_color }};
+    align-self: stretch;
+    min-height: 200px;
+    opacity: 0.25;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .gift-promo-content-col {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      margin-left: 0px;
+      z-index: 2;
+      margin-top: 80px;
+    }
+    .collection-heading h3 {
+      font-size: calc({{ section.settings.heading_size }}px * 0.85);
+    }
+    .gift-promo-wrapper { gap: 20px; }
+    .gift-promo-headline{ font-size: 27px; }
+    .diamond-shapes-grid{ grid-template-columns: repeat(4, 1fr); }
+    .gift-promo-img {
+      top: -2px;
+      left: 40%;
+      width: 100%;
+      max-width: 393px;
+    }
+    .gift-promo-tier{ font-size:14px; }
+    .collection-title h3 { font-size:15px; }
+
+    .gift-promo-caption{
+      margin-right:49px;
+      margin-left:0;
+    }
+    .diamond-shape-item.bottom-shape-right{ grid-column: 3; }
+    .diamond-shape-item.bottom-shape-left { grid-column: 2; }
+  }
+
+  @media (max-width: 861px) {
+    .collection-section { padding: 0px 0px; }
+    .gift-promo-caption {
+      margin-right: 17px;
+      margin-left: 0;
+    }
+
+    .collection-heading h3 {
+      font-size: calc({{ section.settings.heading_size }}px * 0.7);
+    }
+    .collection-subtitle {
+      font-size: calc({{ section.settings.subtitle_size }}px * 0.9);
+    }
+
+    .gift-promo-section {
+      padding: {{ section.settings.promo_padding | times: 0.6 }}px 0;
+      overflow: visible;
+    }
+    .gift-promo-wrapper {
+      text-align: center;
+      padding: 0 16px;
+      gap: 0;
+    }
+    .gift-promo-divider { display: none; }
+    .gift-promo-content-col {
+      padding-left: 0;
+      width: 100%;
+      margin-top:30px !important;
+    }
+    .gift-promo-headline {
+      font-size: 27px;
+      width: 100%;
+      max-width:459px !important;
+      margin-right: 14px;
+      margin:0 auto !important;
+      margin-bottom:20px !important;
+    }
+    .gift-promo-image-stack { position: static; }
+    .gift-promo-wrapper{ display:block; }
+    .gift-promo-img {
+      position: absolute;
+      top: -21.1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 344px;
+    }
+    .gift-promo-image-col { flex: 0 0 35%; }
+
+    .gift-promo-tier {
+      font-family: "Mulish", sans-serif;
+      font-size: 15px;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    /* ===== COLLECTION GRID - SLIDER MODE ===== */
+    /* IMPORTANT: no padding-right here — that was causing the blank space at the end */
+    .collection-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      gap: calc({{ section.settings.grid_gap }}px * 0.7);
+      padding-bottom: 4px;
+      width: 100%;
+      box-sizing: border-box;
+      scroll-padding-left: 0;
+    }
+
+    .collection-grid::-webkit-scrollbar { display: none; }
+
+    .collection-card {
+      flex: 0 0 32%;
+      max-width: 32%;
+      scroll-snap-align: start;
+      box-sizing: border-box;
+    }
+
+    .collection-card:hover { z-index: 10; }
+
+    .collection-slider-arrow { display: flex; }
+    .collection-slider-dots { display: flex; }
+
+    .collection-title h3 {
+      text-align: start;
+      display: block;
+      padding-left: 30px;
+    }
+    .collection-title h3:after { display: none; }
+  }
+
+  @media (max-width: 550px) {
+    .gift-promo-section {
+      margin: -30px 0px 0px;
+      padding: 20.0px 0;
+    }
+    .gift-promo-content-col {
+      margin-top: 30px;
+      padding: 0 20px !important;
+    }
+    .collection-slider-arrow {
+      width: 30px;
+      height: 30px;
+      background: #2c2c54;
+    }
+    .collection-title h3 {
+      font-size: calc({{ section.settings.title_size }}px * 0.8);
+    }
+    .collection-slider-arrow.collection-slider-next { right: -10px; }
+    .collection-slider-arrow.collection-slider-prev { left: -10px; }
+
+    .gift-promo-wrapper{ display: block; padding:0 !important; }
+    .collection-title h3 {
+      font-size: 16px !important;
+      text-align: center;
+      padding-left: 0;
+      white-space: normal;
+    }
+    .gift-promo-tiers { padding: 0 20px; }
+    .gift-promo-caption {
+      font-size: 16px;
+      margin-right: 0;
+      margin-left: 0;
+      font-weight: bold;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #2c2c2c;
+    }
+    .gift-promo-headline {
+      font-size: 22px !important;
+      color: black;
+      width: 100%;
+      max-width: 346px;
+      padding-bottom: 8px;
+      margin: 0 auto !important;
+    }
+    .gift-promo-tier {
+      display: block;
+      text-align: center;
+      font-size: 14px;
+      letter-spacing: 0;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+    .gift-promo-tier strong,
+    .gift-promo-tier span,
+    .gift-promo-tier p {
+      display: inline !important;
+      padding: 0;
+      gap: 0;
+    }
+    .gift-promo-img {
+      top: -50.1px;
+      left: 50%;
+      width: 100%;
+      max-width: 335px;
+      height:auto;
+    }
+    .gift-promo-image-stack{height:250px;}
+
+    .collection-card {
+      flex: 0 0 calc((100% - {{ section.settings.grid_gap | times: 0.7 }}px) / 1.5);
+      max-width: calc((100% - {{ section.settings.grid_gap | times: 0.7 }}px) / 1.5);
+      box-sizing: border-box;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .collection-title h3 {
+      font-size: calc({{ section.settings.title_size }}px * 0.65);
+    }
+  }
+{%- endstyle -%}
+
+<!-- ===== COLLECTION CARDS ===== -->
+<section class="collection-section">
+  <div class="collection-inner">
+    <div class="collection-grid-wrap">
+      <div class="collection-grid" id="collection-grid-{{ section.id }}">
+        {% for block in section.blocks %}
+          {% if block.type == 'collection_card' %}
+            <div class="collection-card {% if block.settings.special_card %}special{% endif %}"
+                {% if block.settings.card_link != blank %}onclick="window.location.href='{{ block.settings.card_link }}'"{% endif %}>
+              <div class="collection-card-inner">
+                <div class="collection-image">
+                  {% if block.settings.image != blank %}
+                    <img src="{{ block.settings.image | image_url: width: 500 }}"
+                        alt="{{ block.settings.title }}"
+                        loading="lazy">
+                  {% else %}
+                    <svg class="placeholder-icon" width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="2"/>
+                      <circle cx="50" cy="40" r="15" stroke="currentColor" stroke-width="2"/>
+                      <path d="M30 70 L70 70 L65 55 L35 55 L30 70Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                  {% endif %}
+                </div>
+                <div class="collection-title">
+                  <h3>{{ block.settings.title | default: "Collection Item" }}</h3>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <button type="button" class="collection-slider-arrow collection-slider-prev is-hidden" data-dir="-1" aria-label="Previous item" disabled>
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 18L9 12L15 6" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button type="button" class="collection-slider-arrow collection-slider-next" data-dir="1" aria-label="Next item">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 6L15 12L9 18" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="collection-slider-dots" id="collection-dots-{{ section.id }}"></div>
+  </div>
+</section>
+
+<!-- ===== GIFT PROMO BANNER ===== -->
+<section class="gift-promo-section" id="gift-promo-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="gift-promo-wrapper">
+    <div class="gift-promo-image-col">
+      <div class="gift-promo-image-stack" id="gift-promo-image-stack-{{ section.id }}" data-active="0">
+        {% if section.settings.primary_image != blank %}
+          <img
+            class="gift-promo-img gift-promo-img--primary"
+            src="{{ section.settings.primary_image | img_url: '600x600', crop: 'center' }}"
+            alt="{{ section.settings.primary_image.alt | default: section.settings.primary_caption }}"
+            loading="eager"
+            width="600"
+            height="600"
+          >
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag: 'gift-promo-img gift-promo-img--primary' }}
+        {% endif %}
+
+        {% if section.settings.secondary_image != blank %}
+          <img
+            class="gift-promo-img gift-promo-img--secondary"
+            src="{{ section.settings.secondary_image | img_url: '600x600', crop: 'center' }}"
+            alt="{{ section.settings.secondary_image.alt | default: section.settings.secondary_caption }}"
+            loading="eager"
+            width="600"
+            height="600"
+          >
+        {% else %}
+          {{ 'product-2' | placeholder_svg_tag: 'gift-promo-img gift-promo-img--secondary' }}
+        {% endif %}
+
+        {% if section.settings.tertiary_image != blank %}
+          <img
+            class="gift-promo-img gift-promo-img--tertiary"
+            src="{{ section.settings.tertiary_image | img_url: '600x600', crop: 'center' }}"
+            alt="{{ section.settings.tertiary_image.alt | default: section.settings.tertiary_caption }}"
+            loading="lazy"
+          >
+        {% else %}
+          {{ 'product-3' | placeholder_svg_tag: 'gift-promo-img gift-promo-img--tertiary' }}
+        {% endif %}
+      </div>
+
+      <p class="gift-promo-caption" id="gift-promo-caption-{{ section.id }}">
+        <span class="caption--primary">{{ section.settings.primary_caption }}</span>
+        <span class="caption--secondary" style="display:none;">{{ section.settings.secondary_caption }}</span>
+        <span class="caption--tertiary" style="display:none;">{{ section.settings.tertiary_caption }}</span>
+      </p>
+    </div>
+
+    {% if section.settings.promo_show_divider %}
+      <div class="gift-promo-divider" role="separator"></div>
+    {% endif %}
+
+    <div class="gift-promo-content-col">
+      <h2 class="gift-promo-headline">{{ section.settings.promo_headline }}</h2>
+
+      <ul class="gift-promo-tiers">
+        {% for i in (1..3) %}
+          {% assign spend_key = 'promo_tier_' | append: i | append: '_spend' %}
+          {% assign desc_key  = 'promo_tier_' | append: i | append: '_description' %}
+          {% assign spend_val = section.settings[spend_key] %}
+          {% assign desc_val  = section.settings[desc_key] %}
+          {% if spend_val != blank and desc_val != blank %}
+            <li class="gift-promo-tier">
+              <strong>{{ spend_val }}</strong>
+              <span> | {{ desc_val }}</span>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var sectionId = {{ section.id | json }};
+    var sectionElement = document.getElementById('gift-promo-' + sectionId);
+    var imageStack = document.getElementById('gift-promo-image-stack-' + sectionId);
+    var caption = document.getElementById('gift-promo-caption-' + sectionId);
+
+    if (!sectionElement || !imageStack || !caption) return;
+
+    var slides = [
+      {
+        image: imageStack.querySelector('.gift-promo-img--primary'),
+        caption: caption.querySelector('.caption--primary')
+      },
+      {
+        image: imageStack.querySelector('.gift-promo-img--secondary'),
+        caption: caption.querySelector('.caption--secondary')
+      },
+      {
+        image: imageStack.querySelector('.gift-promo-img--tertiary'),
+        caption: caption.querySelector('.caption--tertiary')
+      }
+    ].filter(function (slide) {
+      return slide.image && slide.caption;
+    });
+
+    if (slides.length < 2) return;
+
+    var activeIndex = 0;
+    var swapInterval = {{ section.settings.promo_swap_interval | default: 1000 | json }};
+
+    function showSlide(index) {
+      activeIndex = index % slides.length;
+      imageStack.setAttribute('data-active', String(activeIndex));
+
+      slides.forEach(function (slide, slideIndex) {
+        var isActive = slideIndex === activeIndex;
+        slide.caption.style.display = isActive ? 'inline' : 'none';
+        slide.caption.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+      });
+    }
+
+    showSlide(0);
+
+    if (sectionElement.giftPromoTimer) {
+      window.clearInterval(sectionElement.giftPromoTimer);
+    }
+
+    sectionElement.giftPromoTimer = window.setInterval(function () {
+      showSlide(activeIndex + 1);
+    }, Math.max(500, Number(swapInterval) || 1000));
+
+    document.addEventListener('shopify:section:unload', function (event) {
+      if (event.detail.sectionId === String(sectionId)) {
+        window.clearInterval(sectionElement.giftPromoTimer);
+      }
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    var sectionId = {{ section.id | json }};
+    var grid = document.getElementById('collection-grid-' + sectionId);
+    if (!grid) return;
+
+    var sectionWrap = grid.closest('.collection-section');
+    var prevBtn = sectionWrap ? sectionWrap.querySelector('.collection-slider-prev') : null;
+    var nextBtn = sectionWrap ? sectionWrap.querySelector('.collection-slider-next') : null;
+
+    if (!prevBtn || !nextBtn) return;
+
+    var isSliderMode = function () {
+      return window.matchMedia('(max-width: 861px)').matches;
+    };
+
+    /* Max scrollable distance — clamped to 0 so we never scroll into blank */
+    var getMaxScroll = function () {
+      return Math.max(0, grid.scrollWidth - grid.clientWidth);
+    };
+
+    /* Clamp the scroll position so the slider can NEVER scroll into blank space.
+       This is what fixes the "white space at the end / back to start" bug. */
+    var clampScroll = function () {
+      var max = getMaxScroll();
+      if (grid.scrollLeft > max) {
+        grid.scrollLeft = max;
+      }
+      if (grid.scrollLeft < 0) {
+        grid.scrollLeft = 0;
+      }
+    };
+
+    var updateArrows = function () {
+      if (!isSliderMode()) {
+        prevBtn.classList.remove('is-hidden');
+        nextBtn.classList.remove('is-hidden');
+        prevBtn.disabled = false;
+        nextBtn.disabled = false;
+        return;
+      }
+
+      clampScroll();
+
+      var max = getMaxScroll();
+
+      // Nothing to scroll → hide both arrows
+      if (max <= 2) {
+        prevBtn.classList.add('is-hidden');
+        nextBtn.classList.add('is-hidden');
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+
+      var atStart = grid.scrollLeft <= 2;
+      var atEnd = grid.scrollLeft >= max - 2;
+
+      prevBtn.classList.toggle('is-hidden', atStart);
+      nextBtn.classList.toggle('is-hidden', atEnd);
+      prevBtn.disabled = atStart;
+      nextBtn.disabled = atEnd;
+    };
+
+    /* Scroll by one full card. Always clamped to [0, max] so we never
+       overshoot into blank space. */
+    var scrollByCard = function (direction) {
+      var card = grid.querySelector('.collection-card');
+      if (!card) return;
+      var cardWidth = card.getBoundingClientRect().width;
+      var gap = parseFloat(getComputedStyle(grid).columnGap || getComputedStyle(grid).gap) || 0;
+      var step = (cardWidth + gap) * direction;
+      var max = getMaxScroll();
+      var target = Math.max(0, Math.min(grid.scrollLeft + step, max));
+      grid.scrollTo({ left: target, behavior: 'smooth' });
+    };
+
+    nextBtn.addEventListener('click', function () {
+      // If we're already at (or past) the end, do nothing
+      if (grid.scrollLeft >= getMaxScroll() - 2) return;
+      scrollByCard(1);
+    });
+
+    prevBtn.addEventListener('click', function () {
+      if (grid.scrollLeft <= 2) return;
+      scrollByCard(-1);
+    });
+
+    /* Debounced scroll handler — clamps and updates arrows without jitter */
+    var scrollRaf = null;
+    grid.addEventListener('scroll', function () {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(function () {
+        scrollRaf = null;
+        clampScroll();
+        updateArrows();
+      });
+    }, { passive: true });
+
+    window.addEventListener('resize', updateArrows);
+
+    setTimeout(updateArrows, 100);
+    updateArrows();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Collection + Promo",
+  "settings": [
+    {
+      "type": "header",
+      "content": "🖼️ Collection Settings"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Collection Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "📐 Grid Settings"
+    },
+    {
+      "type": "range",
+      "id": "grid_columns_desktop",
+      "label": "Columns on Desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid Gap",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "📱 Slider Settings (768px and below)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Below 768px the grid becomes a swipeable slider with arrows and dots instead of a fixed grid."
+    },
+    {
+      "type": "range",
+      "id": "slider_card_width",
+      "label": "Card Width % (tablet, ≤768px)",
+      "min": 40,
+      "max": 100,
+      "step": 1,
+      "default": 85,
+      "info": "Lower values show a peek of the next card"
+    },
+    {
+      "type": "range",
+      "id": "slider_card_width_mobile",
+      "label": "Card Width % (mobile, ≤550px)",
+      "min": 40,
+      "max": 100,
+      "step": 1,
+      "default": 78
+    },
+    {
+      "type": "header",
+      "content": "🖼️ Image Settings"
+    },
+    {
+      "type": "select",
+      "id": "image_object_fit",
+      "label": "Image Object Fit",
+      "options": [
+        { "value": "cover", "label": "Cover" },
+        { "value": "contain", "label": "Contain" },
+        { "value": "fill", "label": "Fill" }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "color",
+      "id": "placeholder_icon_color",
+      "label": "Placeholder Icon Color",
+      "default": "#999999"
+    },
+    {
+      "type": "header",
+      "content": "📝 Title Settings"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title Size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "title_weight",
+      "label": "Title Weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 600
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "range",
+      "id": "title_margin_top",
+      "label": "Title Margin Top",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "title_spacing",
+      "label": "Title Letter Spacing",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "default": 1
+    },
+    {
+      "type": "select",
+      "id": "title_transform",
+      "label": "Title Text Transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "header",
+      "content": "✨ Hover Effects"
+    },
+    {
+      "type": "range",
+      "id": "hover_duration",
+      "label": "Hover Duration (seconds)",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.3
+    },
+    {
+      "type": "range",
+      "id": "hover_offset",
+      "label": "Hover Offset (px)",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "🎁 Promo Banner Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "primary_image",
+      "label": "Promo Image 1"
+    },
+    {
+      "type": "text",
+      "id": "primary_caption",
+      "label": "Image 1 Caption",
+      "default": "0.50 ctw"
+    },
+    {
+      "type": "image_picker",
+      "id": "secondary_image",
+      "label": "Promo Image 2"
+    },
+    {
+      "type": "text",
+      "id": "secondary_caption",
+      "label": "Image 2 Caption",
+      "default": "0.75 ctw"
+    },
+    {
+      "type": "image_picker",
+      "id": "tertiary_image",
+      "label": "Promo Image 3"
+    },
+    {
+      "type": "text",
+      "id": "tertiary_caption",
+      "label": "Image 3 Caption",
+      "default": "1.00 ctw"
+    },
+    {
+      "type": "range",
+      "id": "promo_swap_interval",
+      "min": 500,
+      "max": 5000,
+      "step": 500,
+      "unit": "ms",
+      "label": "Image Swap Interval",
+      "default": 1000
+    },
+    {
+      "type": "text",
+      "id": "promo_headline",
+      "label": "Promo Headline",
+      "default": "A Gift From Our Heart To Yours"
+    },
+    {
+      "type": "range",
+      "id": "promo_title_size",
+      "min": 12,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 28,
+      "label": "Promo title size"
+    },
+    {
+      "type": "color",
+      "id": "promo_title_color",
+      "label": "Promo Title Color",
+      "default": "#d4af37"
+    },
+    {
+      "type": "range",
+      "id": "promo_title_spacing",
+      "label": "Promo Title Letter Spacing",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "richtext",
+      "id": "promo_tier_1_spend",
+      "label": "Tier 1 Spend",
+      "default": "<p>Spend $999+</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "promo_tier_1_description",
+      "label": "Tier 1 Reward",
+      "default": "<p>Receive a Free 0.50 ctw Round Diamond Pendant</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "promo_tier_2_spend",
+      "label": "Tier 2 Spend",
+      "default": "<p>Spend $1,499+</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "promo_tier_2_description",
+      "label": "Tier 2 Reward",
+      "default": "<p>Receive a Free 0.75 ctw Round Diamond Pendant</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "promo_tier_3_spend",
+      "label": "Tier 3 Spend",
+      "default": "<p>Spend $1,999+</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "promo_tier_3_description",
+      "label": "Tier 3 Reward",
+      "default": "<p>Receive a Free 1.00 ctw Round Diamond Pendant + Free Shipping</p>"
+    },
+    {
+      "type": "url",
+      "id": "promo_cta_link",
+      "label": "CTA Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "promo_cta_new_tab",
+      "label": "Open CTA in New Tab",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "promo_disclaimer_text",
+      "label": "Disclaimer Text",
+      "default": "*Terms apply. Image is for illustration purpose only."
+    },
+    {
+      "type": "color",
+      "id": "promo_bg_color",
+      "label": "Promo Background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "promo_text_color",
+      "label": "Promo Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "promo_subtitle_color",
+      "label": "Promo Subtitle Color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "color",
+      "id": "promo_amount_color",
+      "label": "Promo Amount Color",
+      "default": "#d4af37"
+    },
+    {
+      "type": "range",
+      "id": "promo_padding",
+      "label": "Promo Padding",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "promo_margin_top",
+      "label": "Promo Margin Top",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "promo_border_radius",
+      "label": "Promo Border Radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "promo_border",
+      "label": "Enable Promo Border",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "promo_border_width",
+      "label": "Promo Border Width",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "promo_border_color",
+      "label": "Promo Border Color",
+      "default": "#333333"
+    },
+    {
+      "type": "checkbox",
+      "id": "promo_show_divider",
+      "label": "Show Vertical Divider",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "promo_divider_color",
+      "label": "Divider Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "promo_subtitle_size",
+      "label": "Promo Tier Font Size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collection Card",
+      "limit": 20,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Collection Item"
+        },
+        {
+          "type": "checkbox",
+          "id": "special_card",
+          "label": "Make this a Special Card",
+          "default": false
+        },
+        {
+          "type": "url",
+          "id": "card_link",
+          "label": "Card Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection + Promo",
+      "category": "Custom",
+      "blocks": [
+        { "type": "collection_card", "settings": { "title": "Engagement Rings" } },
+        { "type": "collection_card", "settings": { "title": "Bracelet" } },
+        { "type": "collection_card", "settings": { "title": "Earrings" } },
+        { "type": "collection_card", "settings": { "title": "Necklace" } },
+        { "type": "collection_card", "settings": { "title": "Eternity Band", "special_card": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

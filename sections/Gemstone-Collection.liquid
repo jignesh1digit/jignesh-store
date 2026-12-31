@@ -1,0 +1,1109 @@
+<section
+  class="gemstone-collection" id="gemstone-collection"
+  data-enable-auto-tabs="{{ section.settings.enable_auto_tabs }}"
+  data-auto-tab-delay="{{ section.settings.auto_tab_delay | default: 2 }}"
+  data-tab-slide-speed="{{ section.settings.tab_slide_speed | default: 600 }}"
+>
+  {%- assign redirect_url = section.settings.redirect_url -%}
+  {%- assign first_block = section.blocks.first -%}
+
+  {%- comment -%} DESKTOP / TABLET: one sticky main image (does not move with products or tabs) {%- endcomment -%}
+  {%- assign sticky_img = section.settings.feature_image -%}
+  {%- if sticky_img == blank -%}
+    {%- for b in section.blocks -%}
+      {%- if sticky_img == blank -%}
+        {%- assign sticky_img = b.settings.feature_image | default: b.settings.collection.image -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- assign first_href = redirect_url | default: first_block.settings.collection.url -%}
+
+  <div class="gemstone-header">
+    <h2 class="gemstone-heading">{{ section.settings.heading | default: 'Gemstone Collection' }}</h2>
+
+    {% if section.blocks.size > 0 %}
+      <div class="gemstone-tabs" role="tablist" aria-label="Gemstone categories">
+        {% for block in section.blocks %}
+          <button
+            type="button"
+            class="gemstone-tab{% if forloop.first %} active{% endif %}"
+            data-tab-index="{{ forloop.index0 }}"
+            data-tab-href="{{ redirect_url | default: block.settings.collection.url }}"
+            data-button-label="{{ block.settings.button_label | default: 'View Products' | escape }}"
+            role="tab"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            id="gemstone-tab-{{ forloop.index0 }}"
+            aria-controls="gemstone-panel-{{ forloop.index0 }}"
+          >
+            {{ block.settings.label }}
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="gemstone-body">
+    {%- comment -%} Sticky main image: desktop + tablet only (hidden on mobile) {%- endcomment -%}
+    <div class="gemstone-feature">
+      {% if sticky_img != blank %}
+        {{ sticky_img
+          | image_url: width: 900
+          | image_tag:
+            widths: '600, 900, 1200',
+            sizes: '320px',
+            class: 'gemstone-feature-img',
+            alt: section.settings.heading,
+            loading: 'eager'
+        }}
+      {% else %}
+        <div class="gemstone-feature-placeholder"></div>
+      {% endif %}
+
+      <a
+        href="{{ first_href | default: '#' }}"
+        class="gemstone-feature-btn"
+        {% if first_href == blank %}style="display:none"{% endif %}
+      >
+        {{ first_block.settings.button_label | default: 'View Products' }}
+      </a>
+    </div>
+
+    <div class="gemstone-panels">
+      {% for block in section.blocks %}
+        {% assign col = block.settings.collection %}
+        {% assign products_limit = section.settings.products_per_tab | default: 12 %}
+
+        {%- comment -%} Mobile slide image: this tab's own image, then default, then collection image {%- endcomment -%}
+        {%- assign tab_img = block.settings.feature_image | default: section.settings.feature_image | default: col.image -%}
+        {%- assign btn_href = redirect_url | default: col.url -%}
+
+        {%- assign card_count = 0 -%}
+        {%- capture cards_html -%}
+          {%- for i in (1..12) -%}
+            {%- assign p_key = 'product_' | append: i -%}
+            {%- assign i_key = 'product_image_' | append: i -%}
+            {%- assign product = block.settings[p_key] -%}
+            {%- assign custom_img = block.settings[i_key] -%}
+            {%- if product != blank and i <= products_limit -%}
+              {%- assign card_count = card_count | plus: 1 -%}
+              <a href="{{ product.url }}" class="gemstone-card">
+                {%- assign primary_img = custom_img | default: product.featured_image -%}
+                {%- assign hover_img = product.images[1] -%}
+                <span class="gemstone-card-image">
+                  {%- if primary_img != blank -%}
+                    {{ primary_img
+                      | image_url: width: 600
+                      | image_tag:
+                        widths: '400, 600',
+                        sizes: '(max-width: 600px) 64vw, 260px',
+                        class: 'gemstone-card-img gemstone-card-img--primary',
+                        alt: product.title,
+                        loading: 'lazy'
+                    }}
+                  {%- endif -%}
+
+                  {%- if hover_img != blank -%}
+                    {{ hover_img
+                      | image_url: width: 600
+                      | image_tag:
+                        widths: '400, 600',
+                        sizes: '(max-width: 600px) 64vw, 260px',
+                        class: 'gemstone-card-img gemstone-card-img--hover',
+                        alt: product.title,
+                        loading: 'lazy'
+                    }}
+                  {%- endif -%}
+                </span>
+                <span class="gemstone-card-title">{{ product.title }}</span>
+                <span class="gemstone-card-price">
+                  {%- if product.price_varies -%}
+                    {{ product.price_min | money }}
+                  {%- else -%}
+                    {{ product.price | money }}
+                  {%- endif -%}
+                </span>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+
+        <div
+          class="gemstone-panel{% if forloop.first %} active{% endif %}"
+          data-tab-panel="{{ forloop.index0 }}"
+          id="gemstone-panel-{{ forloop.index0 }}"
+          role="tabpanel"
+          aria-labelledby="gemstone-tab-{{ forloop.index0 }}"
+          {% if forloop.first == false %}hidden{% endif %}
+        >
+          <div class="gemstone-scroll-wrapper">
+            <!-- Prev starts hidden: only Next shows on first load -->
+            <button type="button" class="gemstone-scroll-arrow gemstone-scroll-arrow--prev is-hidden" aria-label="Previous">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="gemstone-scroll-arrow gemstone-scroll-arrow--next" aria-label="Next">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="gemstone-scroll-track">
+              {%- comment -%} MOBILE ONLY (<=600px): this tab's image is the first slide and slides away with the products {%- endcomment -%}
+              {% if tab_img != blank %}
+                <div class="gemstone-slide-banner">
+                  {{ tab_img
+                    | image_url: width: 900
+                    | image_tag:
+                      widths: '600, 900',
+                      sizes: '64vw',
+                      class: 'gemstone-feature-img',
+                      alt: block.settings.label,
+                      loading: 'lazy'
+                  }}
+                  {% if btn_href != blank %}
+                    <a href="{{ btn_href }}" class="gemstone-feature-btn">
+                      {{ block.settings.button_label | default: 'View Products' }}
+                    </a>
+                  {% endif %}
+                </div>
+              {% endif %}
+
+              {% if card_count > 0 %}
+                {{ cards_html }}
+              {% else %}
+                <p class="gemstone-empty">Add products (and their images) for this tab in the theme editor.</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  section#gemstone-collection {
+    background: white;
+  }
+  .gemstone-collection {
+    --gc-ink: #1c1c22;
+    --gc-muted: #6b6b74;
+    --gc-gap: 30px;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 60px 60px 0px;
+    color: var(--gc-ink);
+  }
+  #shopify-section-template--27317268644144__gemstone_collection_4YzfaR {
+    background: white !important;
+  }
+  .gemstone-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .gemstone-heading {
+    font-family: 'Tenor Sans', sans-serif;
+    font-weight: 400;
+    font-size: 30px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0;
+    color: #0A0A0A;
+  }
+
+  .gemstone-tabs {
+    display: flex;
+    gap: 60px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .gemstone-tabs::-webkit-scrollbar { display: none; }
+
+  .gemstone-tab {
+    position: relative;
+    background: none;
+    border: none;
+    padding: 4px 0 10px;
+    font-size: 20px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2C2C54;
+    cursor: pointer;
+    font-weight: 400;
+    font-family: "Poppins", sans-serif;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+  }
+  .gemstone-tab:hover,
+  .gemstone-tab.active { color: var(--gc-ink); }
+  .gemstone-tab:focus-visible {
+    outline: 2px solid var(--gc-ink);
+    outline-offset: 3px;
+  }
+  .gemstone-tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: rgba(44, 44, 84, 1);
+    transition: width 0.4s ease-in-out;
+  }
+  .gemstone-tab.active::after { width: 100%; }
+
+  /* ===== Layout: STICKY main image (left) + sliding products (right) ===== */
+  .gemstone-body {
+    display: grid;
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .gemstone-feature {
+    position: relative;
+    border-radius: 2px;
+    overflow: hidden;
+    min-height: 400px;
+    background: #111;
+  }
+
+  .gemstone-feature-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+
+  .gemstone-feature-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    background: #111;
+  }
+
+  .gemstone-feature-btn {
+    position: absolute;
+    top: 83%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    color: #2C2C54;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px 41px;
+    display: inline-block;
+    font-family: "Poppins", sans-serif;
+    white-space: nowrap;
+    z-index: 2;
+    overflow: hidden;
+    transition: color 0.4s ease;
+  }
+  .gemstone-feature-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #2C2C45;
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+  .gemstone-feature-btn:hover { color: white; }
+  .gemstone-feature-btn:hover::before { transform: translateX(0); }
+
+  /* Only the product panels slide on tab change; the main image stays put. */
+  .gemstone-panels {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .gemstone-panel {
+    background: #fff;
+  }
+  .gemstone-panel[hidden] { display: none; }
+  .gemstone-panel.is-entering {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2;
+  }
+  .gemstone-panel.is-leaving .gemstone-scroll-arrow { visibility: hidden; }
+
+  /* Mobile-only first slide: hidden on tablet / desktop */
+  .gemstone-slide-banner { display: none; }
+
+  /* Scroll wrapper: clean stacking context so arrows paint above cards. */
+  .gemstone-scroll-wrapper {
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+    transform: translateZ(0);
+    min-width: 0;
+  }
+
+  .gemstone-scroll-track {
+    display: flex;
+    gap: var(--gc-gap);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    z-index: 1;
+  }
+  .gemstone-scroll-track.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+  .gemstone-scroll-track::-webkit-scrollbar { display: none; }
+
+  .gemstone-card {
+    flex: 0 0 auto;
+    width: 220px;
+    text-decoration: none;
+    color: var(--gc-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 0;
+  }
+
+  /* Desktop: exactly 4 cards fit in the visible row */
+  @media (min-width: 1025px) {
+    .gemstone-card {
+      width: calc((100% - 3 * var(--gc-gap)) / 4);
+    }
+  }
+
+  .gemstone-card-image {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #f5f4f2;
+    overflow: hidden;
+  }
+
+  .gemstone-card-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  .gemstone-card-img--primary { opacity: 1; z-index: 1; }
+  .gemstone-card-img--hover { opacity: 0; z-index: 2; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .gemstone-card:hover .gemstone-card-img--primary,
+    .gemstone-card:focus-visible .gemstone-card-img--primary {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+    .gemstone-card:hover .gemstone-card-img--hover,
+    .gemstone-card:focus-visible .gemstone-card-img--hover {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+  }
+
+  .gemstone-card-title {
+    font-size: 16px;
+    line-height: 1.4;
+    font-family: "Poppins", sans-serif;
+    color: #4A5565;
+    font-weight: 400;
+  }
+
+  .gemstone-card-price {
+    font-size: 18px;
+    font-weight: 600;
+    color: #4A5565;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .gemstone-empty {
+    font-size: 14px;
+    color: var(--gc-muted);
+    padding: 24px 0;
+  }
+
+  /* ===== Arrows (blue). Shown at <=890px =====
+     First load: only Next. Middle: both. Last: only Prev. */
+  .gemstone-scroll-arrow {
+    display: none;
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 50;
+    padding: 0;
+    background: #2C2C54;
+    color: #ffffff;
+    isolation: isolate;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+  .gemstone-scroll-arrow svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+  .gemstone-scroll-arrow--prev { left: 6px; }
+  .gemstone-scroll-arrow--next { right: 6px; }
+  .gemstone-scroll-arrow.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  @media (max-width: 1440px) {
+    .gemstone-collection { --gc-gap: 27px; }
+    .gemstone-body { gap: 38px; }
+  }
+
+  @media (max-width: 1024px) {
+    .gemstone-collection { padding: 60px 20px 0px; }
+  }
+
+  @media (max-width: 900px) {
+    .gemstone-body {
+      grid-template-columns: minmax(156px, 260px) minmax(0, 1fr);
+      gap: 24px;
+    }
+    .gemstone-feature,
+    .gemstone-feature-placeholder { min-height: 220px; }
+    .gemstone-feature-btn { font-weight: 500; }
+  }
+
+  @media (max-width: 890px) {
+    .gemstone-heading {
+      font-size: 30px;
+      text-align: center;
+    }
+    .gemstone-header { justify-content: center; }
+    .gemstone-scroll-track {
+      gap: 22px;
+      padding-bottom: 0;
+    }
+    .gemstone-scroll-arrow {
+      display: flex;
+      width: 31px;
+      height: 32px;
+    }
+    .gemstone-card { width: 210px; }
+    .gemstone-collection { padding: 40px 20px; }
+  }
+
+  /* ===== Mobile (<=600px) =====
+     No sticky image here: the sticky column is hidden and each tab's image
+     is the FIRST SLIDE of its slider, followed by the products. */
+  @media (max-width: 600px) {
+    .gemstone-collection {
+      padding: 0px 16px 15px;
+      /* Each slide = 64% of the row so the next one peeks in (50% = two at once) */
+      --gc-mobile-card: 64%;
+    }
+    .gemstone-heading {
+      font-size: 22px;
+      text-align: center;
+    }
+    .gemstone-tab {
+      padding: 4px 0 10px;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+    }
+    .gemstone-tabs { gap: 30px; }
+
+    .gemstone-body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .gemstone-feature { display: none; }
+
+    .gemstone-scroll-track {
+      gap: 14px;
+      scroll-snap-type: x mandatory;
+    }
+    .gemstone-slide-banner .gemstone-feature-btn {
+      top: auto;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      padding: 9px 6px;
+      font-size: 12px;
+      text-align: center;
+      white-space: normal;
+    }
+    .gemstone-slide-banner {
+      display: block;
+      position: relative;
+      flex: 0 0 var(--gc-mobile-card);
+      width: var(--gc-mobile-card);
+      min-height: 240px;
+      align-self: stretch;
+      overflow: hidden;
+      background: #111;
+      scroll-snap-align: start;
+    }
+    .gemstone-card {
+      width: var(--gc-mobile-card);
+      scroll-snap-align: start;
+    }
+    .gemstone-card-title {
+      font-size: 16px;
+      min-height: calc(1.4em * 2);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .gemstone-card-price { font-size: 16px; }
+    /* Centre arrows on the square product image:
+       row width = screen - 32px, image height = 64% of that, centre = 32% */
+    .gemstone-scroll-arrow {
+      width: 28px;
+      height: 28px;
+      top: calc((100vw - 32px) * 0.32);
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    document.querySelectorAll('.gemstone-collection').forEach(function (root) {
+      var tabsEl = root.querySelector('.gemstone-tabs');
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('.gemstone-tab'));
+      var panels = Array.prototype.slice.call(root.querySelectorAll('.gemstone-panel'));
+      var panelsEl = root.querySelector('.gemstone-panels');
+      var featureBtn = root.querySelector('.gemstone-body > .gemstone-feature .gemstone-feature-btn');
+      if (tabs.length === 0 || panels.length === 0) return;
+
+      var autoEnabled = root.dataset.enableAutoTabs === 'true';
+      var delay = parseFloat(root.dataset.autoTabDelay);
+      if (isNaN(delay) || delay < 1) delay = 1.5;   // faster default (was 2)
+
+      var slideMs = parseFloat(root.dataset.tabSlideSpeed);
+      if (isNaN(slideMs) || slideMs < 200) slideMs = 350;   // faster default (was 600)
+      var SLIDE_EASING = 'cubic-bezier(0.65, 0, 0.35, 1)';
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var scrollBehavior = reduceMotion ? 'auto' : 'smooth';
+
+      var activeIndex = tabs.findIndex(function (t) { return t.classList.contains('active'); });
+      if (activeIndex < 0) activeIndex = 0;
+
+      var tabTimer = null;
+      var resumeTimer = null;
+      var userPaused = false;
+      var hovering = false;
+      var inView = true;
+      var slideCleanup = null;
+      var arrowUpdaters = [];
+
+      /* The sticky main image never moves. Only its button follows the active tab. */
+      function syncFeatureButton() {
+        if (!featureBtn) return;
+        var href = tabs[activeIndex].getAttribute('data-tab-href');
+        var label = tabs[activeIndex].getAttribute('data-button-label');
+        if (href) featureBtn.setAttribute('href', href);
+        if (label) featureBtn.textContent = label;
+        featureBtn.style.display = href ? '' : 'none';
+      }
+
+      function activeTrack() {
+        return panels[activeIndex].querySelector('.gemstone-scroll-track');
+      }
+
+      /* ===== Slide helpers: slides = (mobile image slide) + product cards ===== */
+      function slideLefts(track) {
+        var trackLeft = track.getBoundingClientRect().left;
+        return Array.prototype.slice
+          .call(track.querySelectorAll('.gemstone-slide-banner, .gemstone-card'))
+          .filter(function (el) { return el.offsetParent !== null; })
+          .map(function (el) {
+            return el.getBoundingClientRect().left - trackLeft + track.scrollLeft;
+          });
+      }
+
+      /* Left position of the next slide, or null when already at the end */
+      function nextTarget(track) {
+        var max = track.scrollWidth - track.clientWidth;
+        if (max <= 2 || track.scrollLeft >= max - 2) return null;
+        var lefts = slideLefts(track);
+        for (var i = 0; i < lefts.length; i++) {
+          if (lefts[i] > track.scrollLeft + 2) return Math.min(lefts[i], max);
+        }
+        return max;
+      }
+
+      function prevTarget(track) {
+        var lefts = slideLefts(track);
+        var target = 0;
+        for (var i = 0; i < lefts.length; i++) {
+          if (lefts[i] < track.scrollLeft - 2) target = lefts[i];
+        }
+        return target;
+      }
+
+      /* ===== Auto slide + auto tab change (all screen sizes) ===== */
+      function schedule() {
+        clearTimeout(tabTimer);
+        if (!autoEnabled || userPaused || hovering || !inView || document.hidden) return;
+        tabTimer = setTimeout(tick, delay * 1000);
+      }
+
+      /* Every tick moves ONE slide. After the last slide the next tab's products
+         slide in; after the last tab it loops back to the first. */
+      function tick() {
+        var track = activeTrack();
+        if (track) {
+          var target = nextTarget(track);
+          if (target !== null) {
+            track.scrollTo({ left: target, behavior: scrollBehavior });
+            schedule();
+            return;
+          }
+        }
+        if (tabs.length > 1) {
+          setActive(activeIndex + 1, 1);
+        } else {
+          if (track) track.scrollTo({ left: 0, behavior: scrollBehavior });
+          schedule();
+        }
+      }
+
+      function pause(ms) {
+        userPaused = true;
+        clearTimeout(tabTimer);
+        clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(function () {
+          userPaused = false;
+          schedule();
+        }, ms || 6000);
+      }
+
+      function revealActiveTab() {
+        if (!tabsEl) return;
+        var tabRect = tabs[activeIndex].getBoundingClientRect();
+        var barRect = tabsEl.getBoundingClientRect();
+        var delta = tabRect.left - barRect.left - (barRect.width - tabRect.width) / 2;
+        if (Math.abs(delta) > 1) tabsEl.scrollBy({ left: delta, behavior: 'smooth' });
+      }
+
+      /* ===== Tab change animation: product panels slide (main image stays) =====
+         `durationOverride` lets hover switching use a faster slide than auto-tab. */
+      function finishSlide() {
+        if (slideCleanup) {
+          var fn = slideCleanup;
+          slideCleanup = null;
+          fn();
+        }
+      }
+
+      function slidePanels(outPanel, inPanel, dir, durationOverride) {
+        var duration = durationOverride || slideMs;
+        outPanel.classList.add('is-leaving');
+        inPanel.removeAttribute('hidden');
+        inPanel.classList.add('is-entering');
+
+        var dist = panelsEl.clientWidth;
+        var sign = dir < 0 ? -1 : 1;
+
+        var animOut = outPanel.animate(
+          [{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-sign * dist) + 'px)' }],
+          { duration: duration, easing: SLIDE_EASING, fill: 'both' }
+        );
+        var animIn = inPanel.animate(
+          [{ transform: 'translateX(' + (sign * dist) + 'px)' }, { transform: 'translateX(0)' }],
+          { duration: duration, easing: SLIDE_EASING, fill: 'both' }
+        );
+
+        slideCleanup = function () {
+          animOut.cancel();
+          animIn.cancel();
+          outPanel.classList.remove('is-leaving');
+          outPanel.setAttribute('hidden', '');
+          inPanel.classList.remove('is-entering');
+        };
+
+        animIn.onfinish = function () { finishSlide(); };
+      }
+
+      function setActive(index, dir, durationOverride) {
+        var next = ((index % tabs.length) + tabs.length) % tabs.length;
+        if (next === activeIndex && tabs[next].classList.contains('active')) return;
+
+        finishSlide();
+
+        var prevIndex = activeIndex;
+        activeIndex = next;
+
+        tabs.forEach(function (tab, i) {
+          var isActive = i === activeIndex;
+          tab.classList.toggle('active', isActive);
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        syncFeatureButton();
+
+        var outPanel = panels[prevIndex];
+        var inPanel = panels[activeIndex];
+        var inTrack = inPanel.querySelector('.gemstone-scroll-track');
+
+        var canAnimate = !reduceMotion &&
+          outPanel !== inPanel &&
+          typeof inPanel.animate === 'function';
+
+        panels.forEach(function (panel, i) {
+          var isActive = i === activeIndex;
+          panel.classList.toggle('active', isActive);
+          if (!canAnimate) {
+            if (isActive) panel.removeAttribute('hidden');
+            else panel.setAttribute('hidden', '');
+          } else if (i !== activeIndex && i !== prevIndex) {
+            panel.setAttribute('hidden', '');
+          }
+        });
+
+        /* Make the incoming panel visible BEFORE resetting its scroll position */
+        if (canAnimate) inPanel.removeAttribute('hidden');
+        if (inTrack) inTrack.scrollLeft = 0;
+        if (arrowUpdaters[activeIndex]) arrowUpdaters[activeIndex]();
+
+        if (canAnimate) slidePanels(outPanel, inPanel, dir || 1, durationOverride);
+
+        revealActiveTab();
+        schedule();
+      }
+
+      /* ===== Tabs: click + hover-to-switch (with debounce) ===== */
+      var canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var hoverTimer = null;
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () {
+          setActive(i, i > activeIndex ? 1 : -1);
+          pause(8000);
+        });
+        if (canHoverFine) {
+          tab.addEventListener('mouseenter', function () {
+            clearTimeout(hoverTimer);
+            hoverTimer = setTimeout(function () {
+              // Hover changes the tab immediately using a faster slide (250ms)
+              setActive(i, i > activeIndex ? 1 : -1, 250);
+              // Short 1s pause so auto-rotation resumes quickly
+              pause(1000);
+            }, 60); // 60ms debounce prevents flicker when sweeping across tabs
+          });
+          tab.addEventListener('mouseleave', function () {
+            clearTimeout(hoverTimer);
+          });
+        }
+      });
+
+      /* ===== Pause on hover / touch / drag ===== */
+      if (panelsEl && canHoverFine) {
+        panelsEl.addEventListener('mouseenter', function () {
+          hovering = true;
+          clearTimeout(tabTimer);
+        });
+        panelsEl.addEventListener('mouseleave', function () {
+          hovering = false;
+          schedule();
+        });
+      }
+
+      panels.forEach(function (panel, panelIndex) {
+        var track = panel.querySelector('.gemstone-scroll-track');
+        if (!track) {
+          arrowUpdaters[panelIndex] = function () {};
+          return;
+        }
+
+        track.addEventListener('touchstart', function () { pause(6000); }, { passive: true });
+
+        var isDragging = false;
+        var dragMoved = false;
+        var dragStartX = 0;
+        var dragStartScroll = 0;
+
+        track.addEventListener('mousedown', function (event) {
+          if (event.button !== 0) return;
+          isDragging = true;
+          dragMoved = false;
+          dragStartX = event.pageX;
+          dragStartScroll = track.scrollLeft;
+          track.classList.add('is-dragging');
+          pause(6000);
+        });
+
+        document.addEventListener('mousemove', function (event) {
+          if (!isDragging) return;
+          var distance = event.pageX - dragStartX;
+          if (Math.abs(distance) > 6) dragMoved = true;
+          track.scrollLeft = dragStartScroll - distance;
+          event.preventDefault();
+        });
+
+        document.addEventListener('mouseup', function () {
+          if (!isDragging) return;
+          isDragging = false;
+          track.classList.remove('is-dragging');
+          if (dragMoved) {
+            var blockClick = function (event) {
+              event.preventDefault();
+              event.stopPropagation();
+              track.removeEventListener('click', blockClick, true);
+            };
+            track.addEventListener('click', blockClick, true);
+          }
+        });
+
+        /* ===== Prev / next arrows =====
+           Start: only Next. Middle: both. Last: only Prev. */
+        var wrapper = panel.querySelector('.gemstone-scroll-wrapper');
+        var prevBtn = wrapper && wrapper.querySelector('.gemstone-scroll-arrow--prev');
+        var nextBtn = wrapper && wrapper.querySelector('.gemstone-scroll-arrow--next');
+
+        function updateArrowState() {
+          if (!prevBtn || !nextBtn) return;
+          var max = track.scrollWidth - track.clientWidth;
+          if (max <= 2) {
+            prevBtn.classList.add('is-hidden');
+            nextBtn.classList.add('is-hidden');
+            return;
+          }
+          var atStart = track.scrollLeft <= 2;
+          var atEnd = track.scrollLeft >= max - 2;
+          prevBtn.classList.toggle('is-hidden', atStart);
+          nextBtn.classList.toggle('is-hidden', atEnd);
+        }
+        arrowUpdaters[panelIndex] = updateArrowState;
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            pause(6000);
+            track.scrollTo({ left: prevTarget(track), behavior: scrollBehavior });
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            pause(6000);
+            var target = nextTarget(track);
+            if (target !== null) track.scrollTo({ left: target, behavior: scrollBehavior });
+          });
+        }
+
+        var arrowRaf = null;
+        track.addEventListener('scroll', function () {
+          if (arrowRaf) return;
+          arrowRaf = requestAnimationFrame(function () {
+            arrowRaf = null;
+            updateArrowState();
+          });
+        }, { passive: true });
+
+        window.addEventListener('resize', updateArrowState);
+        updateArrowState();
+        setTimeout(updateArrowState, 400);
+        setTimeout(updateArrowState, 1200);
+      });
+
+      /* ===== Only run while visible ===== */
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          inView = entries[0].isIntersecting;
+          if (inView) schedule();
+          else clearTimeout(tabTimer);
+        }, { threshold: 0.1 }).observe(root);
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) clearTimeout(tabTimer);
+        else schedule();
+      });
+
+      syncFeatureButton();
+      schedule();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Gemstone Collection",
+  "settings": [
+    {
+      "type": "url",
+      "id": "redirect_url",
+      "label": "Redirect link (all buttons link here)",
+      "info": "Paste any URL. If set, all View Products buttons link here instead of each tab's own collection. Leave blank to use each tab's own collection."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Gemstone Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image",
+      "label": "Main image (sticky on desktop and tablet)",
+      "info": "Stays fixed while the products slide and tabs change. If empty, the first tab's image or collection image is used. On mobile each tab uses its own image."
+    },
+    {
+      "type": "range",
+      "id": "products_per_tab",
+      "label": "Total products per tab",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 12,
+      "info": "Each tab has up to 12 product slots. Only slots up to this number are shown."
+    },
+    {
+      "type": "header",
+      "content": "Auto slide (all screen sizes)"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_auto_tabs",
+      "label": "Auto slide and change tabs",
+      "default": true,
+      "info": "Moves one slide at a time, then slides to the next tab. After the last tab it loops to the first."
+    },
+    {
+      "type": "range",
+      "id": "auto_tab_delay",
+      "label": "Seconds per slide",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 1,
+      "info": "Lower = faster. Set to 1 for the fastest auto-tab in the editor."
+    },
+   {
+  "type": "range",
+  "id": "tab_slide_speed",
+  "label": "Tab change animation duration",
+  "min": 200,
+  "max": 2000,
+  "step": 100,
+  "unit": "ms",
+  "default": 300,
+  "info": "How long the slide to the next tab takes. Lower = snappier."
+}
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Tab label",
+          "default": "Emerald"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection (for View Products button link)",
+          "info": "Used for the button link and as the image fallback. Product cards come from the products added below."
+        },
+        {
+          "type": "image_picker",
+          "id": "feature_image",
+          "label": "Tab image (mobile only)",
+          "info": "On mobile this is the first slide of the tab. Falls back to the main image, then the collection image."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Feature button label",
+          "default": "View Products"
+        },
+
+        { "type": "header", "content": "Product 1" },
+        { "type": "product", "id": "product_1", "label": "Product 1" },
+        { "type": "image_picker", "id": "product_image_1", "label": "Product 1 image", "info": "Shown normally on the card. The assigned product's second image appears on hover when available." },
+
+        { "type": "header", "content": "Product 2" },
+        { "type": "product", "id": "product_2", "label": "Product 2" },
+        { "type": "image_picker", "id": "product_image_2", "label": "Product 2 image" },
+
+        { "type": "header", "content": "Product 3" },
+        { "type": "product", "id": "product_3", "label": "Product 3" },
+        { "type": "image_picker", "id": "product_image_3", "label": "Product 3 image" },
+
+        { "type": "header", "content": "Product 4" },
+        { "type": "product", "id": "product_4", "label": "Product 4" },
+        { "type": "image_picker", "id": "product_image_4", "label": "Product 4 image" },
+
+        { "type": "header", "content": "Product 5" },
+        { "type": "product", "id": "product_5", "label": "Product 5" },
+        { "type": "image_picker", "id": "product_image_5", "label": "Product 5 image" },
+
+        { "type": "header", "content": "Product 6" },
+        { "type": "product", "id": "product_6", "label": "Product 6" },
+        { "type": "image_picker", "id": "product_image_6", "label": "Product 6 image" },
+
+        { "type": "header", "content": "Product 7" },
+        { "type": "product", "id": "product_7", "label": "Product 7" },
+        { "type": "image_picker", "id": "product_image_7", "label": "Product 7 image" },
+
+        { "type": "header", "content": "Product 8" },
+        { "type": "product", "id": "product_8", "label": "Product 8" },
+        { "type": "image_picker", "id": "product_image_8", "label": "Product 8 image" },
+
+        { "type": "header", "content": "Product 9" },
+        { "type": "product", "id": "product_9", "label": "Product 9" },
+        { "type": "image_picker", "id": "product_image_9", "label": "Product 9 image" },
+
+        { "type": "header", "content": "Product 10" },
+        { "type": "product", "id": "product_10", "label": "Product 10" },
+        { "type": "image_picker", "id": "product_image_10", "label": "Product 10 image" },
+
+        { "type": "header", "content": "Product 11" },
+        { "type": "product", "id": "product_11", "label": "Product 11" },
+        { "type": "image_picker", "id": "product_image_11", "label": "Product 11 image" },
+
+        { "type": "header", "content": "Product 12" },
+        { "type": "product", "id": "product_12", "label": "Product 12" },
+        { "type": "image_picker", "id": "product_image_12", "label": "Product 12 image" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gemstone Collection",
+      "blocks": [
+        { "type": "tab", "settings": { "label": "Emerald" } },
+        { "type": "tab", "settings": { "label": "Ruby" } },
+        { "type": "tab", "settings": { "label": "Sapphire" } },
+        { "type": "tab", "settings": { "label": "Other" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

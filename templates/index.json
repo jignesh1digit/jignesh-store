@@ -1,0 +1,522 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_jVaWmY": {
+      "type": "hero",
+      "blocks": {
+        "text_YLPk4p": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<p>Browse our latest products</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "{{ settings.color_palette.background }}",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "button_H9gpTf": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "Shop all",
+            "link": "shopify://collections/all",
+            "open_in_new_tab": false,
+            "style_class": "button-custom",
+            "custom_button_background": "rgba(0,0,0,0)",
+            "custom_button_text": "{{ settings.color_palette.background }}",
+            "custom_button_border": "{{ settings.color_palette.background }}",
+            "link_text_color": "",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_YLPk4p",
+        "button_H9gpTf"
+      ],
+      "name": "t:names.hero",
+      "settings": {
+        "media_type_1": "image",
+        "media_type_2": "image",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": false,
+        "media_type_1_mobile": "image",
+        "media_type_2_mobile": "image",
+        "link": "",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-end",
+        "align_baseline": true,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "flex-end",
+        "gap": 24,
+        "section_width": "page-width",
+        "section_height": "medium",
+        "section_height_custom": 50,
+        "background_color": "rgba(0,0,0,0)",
+        "toggle_overlay": true,
+        "overlay_color": "#12121266",
+        "overlay_style": "solid",
+        "gradient_direction": "to bottom",
+        "blurred_reflection": false,
+        "reflection_opacity": 75,
+        "padding-block-start": 100,
+        "padding-block-end": 72
+      }
+    },
+    "product_list_fa6P9H": {
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_YFtzcL": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h4",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_MWeP9V": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_YFtzcL",
+            "product_list_button_MWeP9V"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "background_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_677WP3": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_YXxMTj": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_JQzVV4": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "text_color": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_677WP3",
+            "product_title_YXxMTj",
+            "price_JQzVV4"
+          ]
+        }
+      },
+      "disabled": true,
+      "name": "t:names.product_list",
+      "settings": {
+        "collection": "all",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
+        "columns_gap": 8,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "teg_line_promo_section_83WpfL": {
+      "type": "teg-line-promo-section",
+      "name": "Homepage Content",
+      "settings": {
+        "heading": "Your Vision. Our Craftsmanship",
+        "text": "<p>At Ouros Jewels, We Offer Beautifully Crafted Fine Jewelry That Blends Timeless Elegance With Modern Sophistication. Each Piece Is Designed With Care To Mark Life’s Special Occasions And Become Part Of Your Story.</p>",
+        "heading_size": 30,
+        "text_size": 16,
+        "body_font": "assistant_n4",
+        "bg_color": "#ffffff",
+        "heading_color": "#1a1a1a",
+        "text_color": "#666666",
+        "content_width": 1100,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "tag_line_section_C8BR3m": {
+      "type": "tag-line-section",
+      "blocks": {
+        "collection_card_FikPDx": {
+          "type": "collection_card",
+          "settings": {
+            "title": "Engagement Rings",
+            "special_card": false,
+            "card_link": "shopify://collections/engagement-rings"
+          }
+        },
+        "collection_card_yqAwdq": {
+          "type": "collection_card",
+          "settings": {
+            "title": "Bracelet",
+            "special_card": false,
+            "card_link": "shopify://collections/lab-diamond-tennis-bracelet"
+          }
+        },
+        "collection_card_cRAie8": {
+          "type": "collection_card",
+          "settings": {
+            "title": "Earrings",
+            "special_card": false,
+            "card_link": "shopify://collections/diamond-earrings"
+          }
+        },
+        "collection_card_E46FHk": {
+          "type": "collection_card",
+          "settings": {
+            "title": "Necklace",
+            "special_card": false,
+            "card_link": "shopify://collections/diamond-tennis-necklace"
+          }
+        },
+        "collection_card_nziUyG": {
+          "type": "collection_card",
+          "settings": {
+            "title": "Eternity Band",
+            "special_card": true,
+            "card_link": "shopify://collections/diamond-eternity-bands"
+          }
+        }
+      },
+      "block_order": [
+        "collection_card_FikPDx",
+        "collection_card_yqAwdq",
+        "collection_card_cRAie8",
+        "collection_card_E46FHk",
+        "collection_card_nziUyG"
+      ],
+      "name": "Collection + Promo",
+      "settings": {
+        "background_color": "{{ settings.color_palette.color1 }}",
+        "grid_columns_desktop": 5,
+        "grid_gap": 30,
+        "slider_card_width": 85,
+        "slider_card_width_mobile": 78,
+        "image_object_fit": "cover",
+        "placeholder_icon_color": "#999999",
+        "title_size": 18,
+        "title_weight": 400,
+        "title_color": "#2c2c54",
+        "title_margin_top": 15,
+        "title_spacing": 1,
+        "title_transform": "uppercase",
+        "hover_duration": 0.3,
+        "hover_offset": 5,
+        "primary_caption": "0.50 ctw",
+        "secondary_caption": "0.75 ctw",
+        "tertiary_caption": "1.00 ctw",
+        "promo_swap_interval": 1000,
+        "promo_headline": "A Gift From Our Heart To Yours",
+        "promo_title_size": 30,
+        "promo_title_color": "#2c2c2c",
+        "promo_title_spacing": 2,
+        "promo_tier_1_spend": "<p><strong>Spend $999+</strong></p>",
+        "promo_tier_1_description": "<p>Receive a Free <strong>0.50 ctw</strong> Round Diamond Pendant</p>",
+        "promo_tier_2_spend": "<p><strong>Spend $1,499+</strong></p>",
+        "promo_tier_2_description": "<p>Receive a Free<strong> 0.75 ctw</strong> Round Diamond Pendant</p>",
+        "promo_tier_3_spend": "<p><strong>Spend $1,999+</strong></p>",
+        "promo_tier_3_description": "<p>Receive a Free <strong>1.00 ctw</strong> Round Diamond Pendant +<strong> Free Shipping</strong></p>",
+        "promo_cta_link": "",
+        "promo_cta_new_tab": false,
+        "promo_disclaimer_text": "*Terms apply. Image is for illustration purpose only.",
+        "promo_bg_color": "#ffffff",
+        "promo_text_color": "#2c2c2c",
+        "promo_subtitle_color": "#2c2c2c",
+        "promo_amount_color": "#000000",
+        "promo_padding": 40,
+        "promo_margin_top": 20,
+        "promo_border_radius": 12,
+        "promo_border": false,
+        "promo_border_width": 1,
+        "promo_border_color": "#333333",
+        "promo_show_divider": true,
+        "promo_divider_color": "#ffffff",
+        "promo_subtitle_size": 16
+      }
+    },
+    "gemstone_collection_tUbH4G": {
+      "type": "Gemstone-Collection",
+      "blocks": {
+        "tab_GCGWhc": {
+          "type": "tab",
+          "settings": {
+            "label": "Emerald",
+            "collection": "all-products",
+            "button_label": "View Products",
+            "product_1": "emerald-gemstone-three-stone-halo-ring",
+            "product_2": "emerald-gemstone-chandelier-necklace-set",
+            "product_3": "green-gemstone-diamond-bracelet",
+            "product_4": "green-heart-cut-black-coating-hoop-earrings",
+            "product_5": "",
+            "product_6": "",
+            "product_7": "",
+            "product_8": "",
+            "product_9": "",
+            "product_10": "",
+            "product_11": "",
+            "product_12": ""
+          }
+        },
+        "tab_RQwQfQ": {
+          "type": "tab",
+          "settings": {
+            "label": "Ruby",
+            "collection": "all-products",
+            "button_label": "View Products",
+            "product_1": "red-oval-cut-halo-drop-earrings",
+            "product_2": "ruby-floral-halo-engagement-ring",
+            "product_3": "pink-ruby-oval-lab-gemstone-bracelet",
+            "product_4": "red-ruby-oval-pear-cut-lab-diamond-necklace",
+            "product_5": "",
+            "product_6": "",
+            "product_7": "",
+            "product_8": "",
+            "product_9": "",
+            "product_10": "",
+            "product_11": "",
+            "product_12": ""
+          }
+        },
+        "tab_jCwbCn": {
+          "type": "tab",
+          "settings": {
+            "label": "Sapphire",
+            "collection": "sapphire-jewelry",
+            "button_label": "View Products",
+            "product_1": "oval-gemstone-halo-engagement-ring",
+            "product_2": "blue-sapphire-floral-cluster-pear-diamond-pendant",
+            "product_3": "blue-sapphire-emerald-gemstone-bracelet",
+            "product_4": "sapphire-gemstone-unicorn-shape-earring",
+            "product_5": "",
+            "product_6": "",
+            "product_7": "",
+            "product_8": "",
+            "product_9": "",
+            "product_10": "",
+            "product_11": "",
+            "product_12": ""
+          }
+        },
+        "tab_BUbkdm": {
+          "type": "tab",
+          "settings": {
+            "label": "Other",
+            "collection": "other-gemstone-jewelry",
+            "button_label": "View Products",
+            "product_1": "3-tier-blue-oval-topaz-gemstone-dangle-earrings",
+            "product_2": "blue-oval-topaz-enamel-cocktail-ring",
+            "product_3": "sapphire-pink-emerald-cut-bezel-set-band",
+            "product_4": "yellow-emerald-gemstone-halo-drop-earrings",
+            "product_5": "",
+            "product_6": "",
+            "product_7": "",
+            "product_8": "",
+            "product_9": "",
+            "product_10": "",
+            "product_11": "",
+            "product_12": ""
+          }
+        }
+      },
+      "block_order": [
+        "tab_GCGWhc",
+        "tab_RQwQfQ",
+        "tab_jCwbCn",
+        "tab_BUbkdm"
+      ],
+      "name": "Gemstone Collection",
+      "settings": {
+        "redirect_url": "https://www.ourosjewels.com/collections/lab-gemstone-jewelry",
+        "heading": "Gemstone Collection",
+        "products_per_tab": 5,
+        "enable_auto_tabs": true,
+        "auto_tab_delay": 2,
+        "tab_slide_speed": 600
+      }
+    }
+  },
+  "order": [
+    "hero_jVaWmY",
+    "product_list_fa6P9H",
+    "teg_line_promo_section_83WpfL",
+    "tag_line_section_C8BR3m",
+    "gemstone_collection_tUbH4G"
+  ]
+}
