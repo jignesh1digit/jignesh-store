@@ -298,118 +298,23 @@
       "type": "teg-line-promo-section",
       "name": "Homepage Content",
       "settings": {
-        "heading": "Your Vision. Our Craftsmanship",
-        "text": "<p>At Ouros Jewels, We Offer Beautifully Crafted Fine Jewelry That Blends Timeless Elegance With Modern Sophistication. Each Piece Is Designed With Care To Mark Life’s Special Occasions And Become Part Of Your Story.</p>",
-        "heading_size": 30,
-        "text_size": 16,
+        "heading": "Craftsmanship",
+        "text": "<p>At Ouros Jewels, We Offer Beautifully Crafted Fine Jewelry That Blends Timeless Elegance With Modern Sophistication.</p><p>Each Piece Is Designed With Care To Mark Life’s Special Occasions And Become Part Of Your Story.</p>",
+        "heading_size": 48,
+        "text_size": 15,
         "body_font": "assistant_n4",
         "bg_color": "#ffffff",
         "heading_color": "#1a1a1a",
         "text_color": "#666666",
-        "content_width": 1100,
+        "content_width": 800,
         "padding_top": 60,
         "padding_bottom": 60
       }
     },
     "tag_line_section_C8BR3m": {
       "type": "tag-line-section",
-      "blocks": {
-        "collection_card_FikPDx": {
-          "type": "collection_card",
-          "settings": {
-            "title": "Engagement Rings",
-            "special_card": false,
-            "card_link": "shopify://collections/engagement-rings"
-          }
-        },
-        "collection_card_yqAwdq": {
-          "type": "collection_card",
-          "settings": {
-            "title": "Bracelet",
-            "special_card": false,
-            "card_link": "shopify://collections/lab-diamond-tennis-bracelet"
-          }
-        },
-        "collection_card_cRAie8": {
-          "type": "collection_card",
-          "settings": {
-            "title": "Earrings",
-            "special_card": false,
-            "card_link": "shopify://collections/diamond-earrings"
-          }
-        },
-        "collection_card_E46FHk": {
-          "type": "collection_card",
-          "settings": {
-            "title": "Necklace",
-            "special_card": false,
-            "card_link": "shopify://collections/diamond-tennis-necklace"
-          }
-        },
-        "collection_card_nziUyG": {
-          "type": "collection_card",
-          "settings": {
-            "title": "Eternity Band",
-            "special_card": true,
-            "card_link": "shopify://collections/diamond-eternity-bands"
-          }
-        }
-      },
-      "block_order": [
-        "collection_card_FikPDx",
-        "collection_card_yqAwdq",
-        "collection_card_cRAie8",
-        "collection_card_E46FHk",
-        "collection_card_nziUyG"
-      ],
       "name": "Collection + Promo",
-      "settings": {
-        "background_color": "{{ settings.color_palette.color1 }}",
-        "grid_columns_desktop": 5,
-        "grid_gap": 30,
-        "slider_card_width": 85,
-        "slider_card_width_mobile": 78,
-        "image_object_fit": "cover",
-        "placeholder_icon_color": "#999999",
-        "title_size": 18,
-        "title_weight": 400,
-        "title_color": "#2c2c54",
-        "title_margin_top": 15,
-        "title_spacing": 1,
-        "title_transform": "uppercase",
-        "hover_duration": 0.3,
-        "hover_offset": 5,
-        "primary_caption": "0.50 ctw",
-        "secondary_caption": "0.75 ctw",
-        "tertiary_caption": "1.00 ctw",
-        "promo_swap_interval": 1000,
-        "promo_headline": "A Gift From Our Heart To Yours",
-        "promo_title_size": 30,
-        "promo_title_color": "#2c2c2c",
-        "promo_title_spacing": 2,
-        "promo_tier_1_spend": "<p><strong>Spend $999+</strong></p>",
-        "promo_tier_1_description": "<p>Receive a Free <strong>0.50 ctw</strong> Round Diamond Pendant</p>",
-        "promo_tier_2_spend": "<p><strong>Spend $1,499+</strong></p>",
-        "promo_tier_2_description": "<p>Receive a Free<strong> 0.75 ctw</strong> Round Diamond Pendant</p>",
-        "promo_tier_3_spend": "<p><strong>Spend $1,999+</strong></p>",
-        "promo_tier_3_description": "<p>Receive a Free <strong>1.00 ctw</strong> Round Diamond Pendant +<strong> Free Shipping</strong></p>",
-        "promo_cta_link": "",
-        "promo_cta_new_tab": false,
-        "promo_disclaimer_text": "*Terms apply. Image is for illustration purpose only.",
-        "promo_bg_color": "#ffffff",
-        "promo_text_color": "#2c2c2c",
-        "promo_subtitle_color": "#2c2c2c",
-        "promo_amount_color": "#000000",
-        "promo_padding": 40,
-        "promo_margin_top": 20,
-        "promo_border_radius": 12,
-        "promo_border": false,
-        "promo_border_width": 1,
-        "promo_border_color": "#333333",
-        "promo_show_divider": true,
-        "promo_divider_color": "#ffffff",
-        "promo_subtitle_size": 16
-      }
+      "settings": {}
     },
     "gemstone_collection_tUbH4G": {
       "type": "Gemstone-Collection",
